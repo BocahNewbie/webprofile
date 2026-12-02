@@ -34,111 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="project-title">${escapeHtml(project.title)}</h3>
             <p class="project-desc">${escapeHtml(project.description)}</p>
           </div>
-          <button class="btn-link anime-btn open-modal-btn" data-id="${escapeHtml(project.id)}" data-tooltip="Buka info lengkap proyek">Detail Project</button>
+          <button type="button" class="btn-link anime-btn open-modal-btn" data-id="${escapeHtml(project.id)}" data-tooltip="Buka info lengkap proyek">Detail Project</button>
         `;
         projectsGrid.appendChild(card);
       });
     }
 
-     // --- ORNAMEN MEREDUP SETELAH DIKLIK AGAR TIDAK MENGGANGGU ---
-document.addEventListener('click', (e) => {
-  const clockBox = e.target.closest('.jp-clock-widget');
-  if (clockBox) {
-    clockBox.classList.toggle('ornament-dismissed');
-  }
-
-  const cardBox = e.target.closest('.project-card');
-  if (cardBox) {
-    cardBox.classList.add('is-clicked');
-  }
-
-  const musicBox = e.target.closest('.music-bar');
-  if (musicBox) {
-    musicBox.classList.add('is-clicked');
-  }
-});
-     
-     function decorateJapaneseTitles() {
-  const jpLabels = ['最高!', 'ワクワク', 'ファイト', 'キラキラ', 'すごい', 'ゴーゴー'];
-
-  // 1. Judul setiap kartu proyek (.project-title)
-  document.querySelectorAll('.project-title').forEach((titleNode, idx) => {
-    if (titleNode.querySelector('.jp-ornament-tag')) return;
-    const badge = document.createElement('span');
-    const colorClass = idx % 3 === 0 ? 'sun' : idx % 3 === 1 ? 'pink' : '';
-    badge.className = `jp-ornament-tag ${colorClass}`.trim();
-    badge.textContent = jpLabels[idx % jpLabels.length];
-    titleNode.appendChild(badge);
-  });
-
-  // 2. Judul modal proyek (#modal-title)
-  const modalTitleEl = document.getElementById('modal-title');
-  if (modalTitleEl && !modalTitleEl.querySelector('.jp-ornament-tag')) {
-    const badge = document.createElement('span');
-    badge.className = 'jp-ornament-tag pink';
-    badge.textContent = '詳細 • ファイト!';
-    modalTitleEl.appendChild(badge);
-  }
-}
-
-     // --- JAM INDONESIA (WIB) POJOK KANAN — HAND DRAWN ANIME ---
-function initIndonesiaAnimeClock() {
-  if (document.getElementById('jp-indonesia-clock')) return;
-
-  const clockEl = document.createElement('aside');
-  clockEl.id = 'jp-indonesia-clock';
-  clockEl.className = 'jp-clock-widget';
-  clockEl.setAttribute('aria-label', 'Jam Indonesia WIB');
-  clockEl.setAttribute('data-tooltip', 'Waktu Indonesia Barat (WIB)');
-
-  clockEl.innerHTML = `
-    <div class="jp-clock-top">
-      <span class="jp-clock-kanji">時間 • 今</span>
-      <span class="jp-clock-zone">ID • WIB</span>
-    </div>
-    <div class="jp-clock-time" id="jp-clock-time">--:--:--</div>
-    <div class="jp-clock-date" id="jp-clock-date">Memuat...</div>
-  `;
-
-  document.body.appendChild(clockEl);
-
-  function updateClock() {
-    const now = new Date();
-    const timeStr = new Intl.DateTimeFormat('id-ID', {
-      timeZone: 'Asia/Jakarta',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).format(now);
-
-    const dateStr = new Intl.DateTimeFormat('id-ID', {
-      timeZone: 'Asia/Jakarta',
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    }).format(now);
-
-    const timeNode = document.getElementById('jp-clock-time');
-    const dateNode = document.getElementById('jp-clock-date');
-    if (timeNode) {
-      timeNode.textContent = timeStr.replace(/\./g, ':');
-      timeNode.classList.remove('tick-pulse');
-      void timeNode.offsetWidth;
-      timeNode.classList.add('tick-pulse');
-    }
-    if (dateNode) {
-      dateNode.textContent = dateStr;
-    }
-  }
-
-  updateClock();
-  setInterval(updateClock, 1000);
-}
-
-initIndonesiaAnimeClock();
-     
     function openModal(projectId) {
       if (!modal || !Array.isArray(CONFIG.projects)) return;
       const project = CONFIG.projects.find((p) => String(p.id) === String(projectId));
@@ -155,6 +56,7 @@ initIndonesiaAnimeClock();
           )
           .join('');
       }
+      decorateJapaneseTitles();
       modal.classList.add('active');
       showToast(`Membuka detail: ${project.title}`, 'info');
     }
@@ -177,11 +79,32 @@ initIndonesiaAnimeClock();
     }
   }
 
-  // --- 2. INISIALISASI TOAST & TOOLTIP ---
+  // --- 2. ORNAMEN MEREDUP SETELAH DIKLIK AGAR TIDAK MENGGANGGU ---
+  document.addEventListener('click', (e) => {
+    const clockBox = e.target.closest('.jp-clock-widget');
+    if (clockBox) {
+      clockBox.classList.add('is-clicked');
+      clockBox.classList.toggle('ornament-dismissed');
+    }
+
+    const cardBox = e.target.closest('.project-card');
+    if (cardBox) {
+      cardBox.classList.add('is-clicked');
+    }
+
+    const musicBox = e.target.closest('.music-bar');
+    if (musicBox) {
+      musicBox.classList.add('is-clicked');
+    }
+  });
+
+  // --- 3. INISIALISASI JAM INDONESIA, ORNAMEN JUDUL, TOAST & TOOLTIP ---
+  initIndonesiaAnimeClock();
+  decorateJapaneseTitles();
   initToastAndTooltip();
   applyAnimeButtonAndTooltipDefaults();
 
-  // --- 3. MUSIC PLAYER & YOUTUBE PLAYER INTEGRATION ---
+  // --- 4. MUSIC PLAYER & YOUTUBE PLAYER INTEGRATION ---
   let currentTrackIndex = 0;
   let isPlaying = false;
   let currentSource = 'audio';
@@ -286,8 +209,9 @@ initIndonesiaAnimeClock();
     playlistContainer.innerHTML = '';
     if (typeof MUSIC_PLAYLIST !== 'undefined' && Array.isArray(MUSIC_PLAYLIST)) {
       MUSIC_PLAYLIST.forEach((track, index) => {
-        const item = document.createElement('div');
-        item.className = 'playlist-item anime-btn';
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'playlist-item';
         item.setAttribute('data-tooltip', `Putar ${track.title}`);
         const coverLine = track.cover
           ? `<small class="playlist-meta">Asli: ${escapeHtml(track.artist)} | Cover oleh: ${escapeHtml(track.cover)}</small>`
@@ -532,8 +456,84 @@ initIndonesiaAnimeClock();
 });
 
 // =========================================================
-// TOAST & TOOLTIP HELPER
+// ORNAMEN JUDUL, JAM INDONESIA, TOAST & TOOLTIP HELPER
 // =========================================================
+
+function decorateJapaneseTitles() {
+  const jpLabels = ['最高!', 'ワクワク', 'ファイト', 'キラキラ', 'すごい', 'ゴーゴー'];
+
+  document.querySelectorAll('.project-title').forEach((titleNode, idx) => {
+    if (titleNode.querySelector('.jp-ornament-tag')) return;
+    const badge = document.createElement('span');
+    const colorClass = idx % 3 === 0 ? 'sun' : idx % 3 === 1 ? 'pink' : '';
+    badge.className = `jp-ornament-tag ${colorClass}`.trim();
+    badge.textContent = jpLabels[idx % jpLabels.length];
+    titleNode.appendChild(badge);
+  });
+
+  const modalTitleEl = document.getElementById('modal-title');
+  if (modalTitleEl && !modalTitleEl.querySelector('.jp-ornament-tag')) {
+    const badge = document.createElement('span');
+    badge.className = 'jp-ornament-tag pink';
+    badge.textContent = '詳細 • ファイト!';
+    modalTitleEl.appendChild(badge);
+  }
+}
+
+function initIndonesiaAnimeClock() {
+  if (document.getElementById('jp-indonesia-clock')) return;
+
+  const clockEl = document.createElement('aside');
+  clockEl.id = 'jp-indonesia-clock';
+  clockEl.className = 'jp-clock-widget';
+  clockEl.setAttribute('aria-label', 'Jam Indonesia WIB');
+  clockEl.setAttribute('data-tooltip', 'Waktu Indonesia Barat (WIB) • Klik untuk redupkan');
+
+  clockEl.innerHTML = `
+    <div class="jp-clock-top">
+      <span class="jp-clock-kanji">時間 • 今</span>
+      <span class="jp-clock-zone">ID • WIB</span>
+    </div>
+    <div class="jp-clock-time" id="jp-clock-time">--:--:--</div>
+    <div class="jp-clock-date" id="jp-clock-date">Memuat...</div>
+  `;
+
+  document.body.appendChild(clockEl);
+
+  function updateClock() {
+    const now = new Date();
+    const timeStr = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).format(now);
+
+    const dateStr = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(now);
+
+    const timeNode = document.getElementById('jp-clock-time');
+    const dateNode = document.getElementById('jp-clock-date');
+    if (timeNode) {
+      timeNode.textContent = timeStr.replace(/\./g, ':');
+      timeNode.classList.remove('tick-pulse');
+      void timeNode.offsetWidth;
+      timeNode.classList.add('tick-pulse');
+    }
+    if (dateNode) {
+      dateNode.textContent = dateStr;
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+}
 
 function showToast(message, type = 'info') {
   let container = document.getElementById('anime-toast-container');
@@ -566,7 +566,7 @@ function showToast(message, type = 'info') {
 }
 
 function applyAnimeButtonAndTooltipDefaults() {
-  const buttons = document.querySelectorAll('button, .btn-link, .primary-btn, .modal-btn-link, .action-pill-btn');
+  const buttons = document.querySelectorAll('button:not(.playlist-item), .btn-link, .primary-btn, .modal-btn-link, .action-pill-btn');
   buttons.forEach((btn) => {
     btn.classList.add('anime-btn');
     if (!btn.getAttribute('data-tooltip') && btn.textContent.trim()) {
