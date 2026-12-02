@@ -680,3 +680,139 @@ footer {
     font-size: 0.78rem;
   }
 }
+
+/* =========================================================
+   ORNAMEN HURUF JEPANG — HAND DRAWN ANIME EDITION
+   Created by Bocah Newbie
+   ========================================================= */
+
+.jp-ornament-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.08rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  background: var(--anime-sky);
+  border: 2px solid var(--border-color);
+  border-radius: 14px 6px 14px 6px;
+  box-shadow: 2px 2px 0px var(--border-color);
+  vertical-align: middle;
+  transform: rotate(-2deg);
+}
+
+.jp-ornament-tag.pink {
+  background: var(--accent-cyan);
+  transform: rotate(2deg);
+}
+
+.jp-ornament-tag.sun {
+  background: var(--anime-sun);
+  transform: rotate(-1.5deg);
+}
+
+/* Efek manga pop di sekitar judul utama & section */
+#profile-title {
+  position: relative;
+  display: inline-block;
+}
+
+#profile-title::after {
+  content: "ゴーゴーゴー!";
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  background: var(--anime-sun);
+  border: 2px solid var(--border-color);
+  border-radius: 16px 6px 14px 8px;
+  box-shadow: 2px 2px 0px var(--accent-cyan);
+  transform: rotate(3deg);
+  vertical-align: middle;
+}
+
+.section-title {
+  position: relative;
+}
+
+.section-title::after {
+  content: "ファイト! • ワクワク";
+  float: right;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #d81b60;
+  background: var(--card-sub);
+  border: 2px solid var(--border-color);
+  border-radius: 14px 6px 14px 6px;
+  box-shadow: 2px 2px 0px var(--border-color);
+  padding: 0.08rem 0.55rem;
+  transform: rotate(-1.5deg);
+}
+
+/* Ornamen sudut pada kartu proyek */
+.project-card {
+  position: relative;
+}
+
+.project-card::before {
+  content: "ゴゴゴ";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #d81b60;
+  opacity: 0.75;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  content: "ゴーゴー!";
+  color: var(--text-main);
+  background: var(--anime-sun);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px 4px 10px 4px;
+  padding: 0 0.35rem;
+  opacity: 1;
+}
+
+/* Ornamen kecil pada box music player */
+.music-bar {
+  position: fixed;
+}
+
+.music-bar::before {
+  content: "音楽 • ファイト";
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-main);
+  background: var(--anime-sun);
+  border: 2px solid var(--border-color);
+  border-radius: 12px 5px 12px 5px;
+  box-shadow: 2px 2px 0px var(--border-color);
+  pointer-events: none;
+}
+
+@media screen and (max-width: 768px) {
+  .section-title::after {
+    float: none;
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  #profile-title::after {
+    display: block;
+    width: fit-content;
+    margin-left: 0;
+    margin-top: 0.35rem;
+  }
+}
