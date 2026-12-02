@@ -62,6 +62,64 @@ document.addEventListener('DOMContentLoaded', () => {
     modalTitleEl.appendChild(badge);
   }
 }
+
+     // --- JAM INDONESIA (WIB) POJOK KANAN — HAND DRAWN ANIME ---
+function initIndonesiaAnimeClock() {
+  if (document.getElementById('jp-indonesia-clock')) return;
+
+  const clockEl = document.createElement('aside');
+  clockEl.id = 'jp-indonesia-clock';
+  clockEl.className = 'jp-clock-widget';
+  clockEl.setAttribute('aria-label', 'Jam Indonesia WIB');
+  clockEl.setAttribute('data-tooltip', 'Waktu Indonesia Barat (WIB)');
+
+  clockEl.innerHTML = `
+    <div class="jp-clock-top">
+      <span class="jp-clock-kanji">時間 • 今</span>
+      <span class="jp-clock-zone">ID • WIB</span>
+    </div>
+    <div class="jp-clock-time" id="jp-clock-time">--:--:--</div>
+    <div class="jp-clock-date" id="jp-clock-date">Memuat...</div>
+  `;
+
+  document.body.appendChild(clockEl);
+
+  function updateClock() {
+    const now = new Date();
+    const timeStr = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).format(now);
+
+    const dateStr = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(now);
+
+    const timeNode = document.getElementById('jp-clock-time');
+    const dateNode = document.getElementById('jp-clock-date');
+    if (timeNode) {
+      timeNode.textContent = timeStr.replace(/\./g, ':');
+      timeNode.classList.remove('tick-pulse');
+      void timeNode.offsetWidth;
+      timeNode.classList.add('tick-pulse');
+    }
+    if (dateNode) {
+      dateNode.textContent = dateStr;
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+initIndonesiaAnimeClock();
      
     function openModal(projectId) {
       if (!modal || !Array.isArray(CONFIG.projects)) return;
