@@ -816,3 +816,110 @@ footer {
     margin-top: 0.35rem;
   }
 }
+
+/* =========================================================
+   JAM INDONESIA (WIB) POJOK KANAN — HAND DRAWN ANIME
+   ========================================================= */
+
+@keyframes clockTickPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.jp-clock-widget {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 950;
+  min-width: 148px;
+  padding: 0.55rem 0.8rem 0.65rem;
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 2.5px solid var(--border-color);
+  border-radius: 22px 10px 20px 12px / 12px 20px 10px 22px;
+  box-shadow: 4px 4px 0px var(--anime-sky), 7px 7px 0px var(--border-color);
+  user-select: none;
+  transition: transform 0.18s var(--spring-ease), box-shadow 0.18s ease;
+}
+
+.jp-clock-widget:hover {
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow: 5px 5px 0px var(--accent-cyan), 8px 8px 0px var(--border-color);
+}
+
+.jp-clock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.15rem;
+}
+
+.jp-clock-kanji {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.03rem 0.4rem;
+  background: var(--anime-sun);
+  color: var(--text-main);
+  border: 1.8px solid var(--border-color);
+  border-radius: 10px 4px 10px 4px;
+}
+
+.jp-clock-zone {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #d81b60;
+}
+
+.jp-clock-time {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  text-shadow: 1.5px 1.5px 0px var(--anime-sun);
+}
+
+.jp-clock-time.tick-pulse {
+  animation: clockTickPop 0.25s var(--spring-ease);
+}
+
+.jp-clock-date {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+/* Geser posisi toast agar tidak menabrak jam di pojok kanan atas */
+#anime-toast-container {
+  top: 96px;
+}
+
+@media screen and (max-width: 768px) {
+  .jp-clock-widget {
+    top: 10px;
+    right: 10px;
+    min-width: 126px;
+    padding: 0.42rem 0.6rem 0.5rem;
+  }
+
+  .jp-clock-time {
+    font-size: 1.05rem;
+  }
+
+  .jp-clock-date {
+    font-size: 0.68rem;
+  }
+
+  #anime-toast-container {
+    top: 82px;
+  }
+}
