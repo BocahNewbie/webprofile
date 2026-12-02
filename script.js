@@ -40,6 +40,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+     function decorateJapaneseTitles() {
+  const jpLabels = ['最高!', 'ワクワク', 'ファイト', 'キラキラ', 'すごい', 'ゴーゴー'];
+
+  // 1. Judul setiap kartu proyek (.project-title)
+  document.querySelectorAll('.project-title').forEach((titleNode, idx) => {
+    if (titleNode.querySelector('.jp-ornament-tag')) return;
+    const badge = document.createElement('span');
+    const colorClass = idx % 3 === 0 ? 'sun' : idx % 3 === 1 ? 'pink' : '';
+    badge.className = `jp-ornament-tag ${colorClass}`.trim();
+    badge.textContent = jpLabels[idx % jpLabels.length];
+    titleNode.appendChild(badge);
+  });
+
+  // 2. Judul modal proyek (#modal-title)
+  const modalTitleEl = document.getElementById('modal-title');
+  if (modalTitleEl && !modalTitleEl.querySelector('.jp-ornament-tag')) {
+    const badge = document.createElement('span');
+    badge.className = 'jp-ornament-tag pink';
+    badge.textContent = '詳細 • ファイト!';
+    modalTitleEl.appendChild(badge);
+  }
+}
+     
     function openModal(projectId) {
       if (!modal || !Array.isArray(CONFIG.projects)) return;
       const project = CONFIG.projects.find((p) => String(p.id) === String(projectId));
