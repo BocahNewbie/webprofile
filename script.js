@@ -1,12 +1,9 @@
 /* =========================================================
-   WEBPROFILE SCRIPT - ANIME HAND DRAWN EDITION
+   WEBPROFILE SCRIPT — HAND DRAWN ANIME EDITION
    Created by Bocah Newbie
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --- 0. INJEKSI STYLE TEMA HAND DRAWN ANIME & MICRO-INTERACTIONS ---
-  injectAnimeHandDrawnStyles();
-
   // --- 1. RENDER PROFILE & PROJECTS ---
   if (typeof CONFIG !== 'undefined') {
     const titleEl = document.getElementById('profile-title');
@@ -29,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
       projectsGrid.innerHTML = '';
       CONFIG.projects.forEach((project) => {
         const card = document.createElement('article');
-        card.className = 'project-card anime-handdrawn-card';
+        card.className = 'project-card';
         card.setAttribute('data-tooltip', `Klik detail: ${project.title}`);
         card.innerHTML = `
           <div>
@@ -81,13 +78,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- 2. PANEL MICRO-INTERACTIONS ANIME (CHECKBOX, RATING, PROGRESS, TOGGLE, SLIDER, TOAST, TOOLTIP) ---
-  initAnimeMicroInteractions();
+  // --- 2. INISIALISASI TOAST & TOOLTIP ---
+  initToastAndTooltip();
+  applyAnimeButtonAndTooltipDefaults();
 
   // --- 3. MUSIC PLAYER & YOUTUBE PLAYER INTEGRATION ---
   let currentTrackIndex = 0;
   let isPlaying = false;
-  let currentSource = 'audio'; // 'audio' atau 'youtube'
+  let currentSource = 'audio';
   let ytPlayer = null;
   let ytInterval = null;
 
@@ -98,10 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const trackTitle = document.getElementById('track-title');
   const trackArtist = document.getElementById('track-artist');
 
-  // Terapkan micro-interaction Button & Tooltip pada tombol player yang sudah ada
-  applyAnimeButtonAndTooltipDefaults();
-
-  // Load YouTube IFrame Player API secara dinamis
   if (!window.YT) {
     const tag = document.createElement('script');
     tag.src = 'https://www.youtube.com/iframe_api';
@@ -133,21 +127,16 @@ document.addEventListener('DOMContentLoaded', () => {
   function onPlayerStateChange(event) {
     if (currentSource !== 'youtube') return;
 
-    // YT.PlayerState.BUFFERING = 3
     if (event.data === 3) {
       if (trackTitle) trackTitle.innerHTML = `<span class="buffering-spinner"></span> Memuat YouTube...`;
       if (trackArtist) trackArtist.innerText = 'Mengambil data stream...';
-    }
-    // YT.PlayerState.PLAYING = 1
-    else if (event.data === 1) {
+    } else if (event.data === 1) {
       if (trackTitle) trackTitle.innerText = 'Custom YouTube Audio';
       if (trackArtist) trackArtist.innerText = 'Streaming dari Link';
       setPlayStateUI(true);
       startYTProgressTracking();
       showToast('Streaming YouTube mulai diputar!', 'success');
-    }
-    // YT.PlayerState.PAUSED = 2 atau ENDED = 0
-    else if (event.data === 2 || event.data === 0) {
+    } else if (event.data === 2 || event.data === 0) {
       setPlayStateUI(false);
       stopYTProgressTracking();
     }
@@ -170,7 +159,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Satu fungsi loadTrack tunggal yang bersih & menampilkan info cover
   function loadTrack(index) {
     if (typeof MUSIC_PLAYLIST === 'undefined' || !Array.isArray(MUSIC_PLAYLIST) || MUSIC_PLAYLIST.length === 0) {
       return;
@@ -290,7 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // --- PROGRESS BAR & WAKTU AUDIO LOKAL ---
   if (audioElement) {
     audioElement.addEventListener('loadedmetadata', () => {
       if (currentSource === 'audio' && durationEl) {
@@ -318,7 +305,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // --- PROGRESS BAR & WAKTU YOUTUBE ---
   function startYTProgressTracking() {
     stopYTProgressTracking();
     ytInterval = setInterval(() => {
@@ -341,7 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Handle Seek/Scrub pada Progress Bar
   if (progressBar) {
     progressBar.oninput = (e) => {
       const percent = Number(e.target.value);
@@ -364,7 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   }
 
-  // --- KONTROL MODAL MUSIK ---
   const musicModal = document.getElementById('music-modal');
   const playlistBtn = document.getElementById('playlist-btn');
   const youtubeCustomBtn = document.getElementById('youtube-custom-btn');
@@ -416,14 +400,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   });
 
-  // Ekstraksi Video ID YouTube
   function extractYoutubeId(url) {
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
     const match = url.match(regExp);
     return match && match[2].length === 11 ? match[2] : null;
   }
 
-  // Fitur Pemutaran YouTube via Player API
   const playYoutubeBtn = document.getElementById('play-youtube-btn');
   if (playYoutubeBtn) {
     playYoutubeBtn.onclick = () => {
@@ -451,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // =========================================================
-// FUNGSI MICRO-INTERACTION ANIME & TOAST HELPER
+// TOAST & TOOLTIP HELPER
 // =========================================================
 
 function showToast(message, type = 'info') {
@@ -494,8 +476,7 @@ function applyAnimeButtonAndTooltipDefaults() {
   });
 }
 
-function initAnimeMicroInteractions() {
-  // Buat host Toast dan Tooltip global
+function initToastAndTooltip() {
   if (!document.getElementById('anime-toast-container')) {
     const toastBox = document.createElement('div');
     toastBox.id = 'anime-toast-container';
@@ -509,7 +490,6 @@ function initAnimeMicroInteractions() {
     document.body.appendChild(tooltipEl);
   }
 
-  // Delegasi event Tooltip (muncul saat hover / fokus pada elemen ber-data-tooltip)
   document.addEventListener('mouseover', (e) => {
     const target = e.target.closest('[data-tooltip]');
     if (!target) return;
@@ -533,150 +513,6 @@ function initAnimeMicroInteractions() {
       tooltipEl.classList.remove('visible');
     }
   });
-
-  // Buat panel interaktif Anime Hand Drawn di bawah #projects-grid (jika belum ada)
-  const projectsGrid = document.getElementById('projects-grid');
-  if (!projectsGrid || document.getElementById('anime-micro-panel')) return;
-
-  const panel = document.createElement('section');
-  panel.id = 'anime-micro-panel';
-  panel.className = 'anime-handdrawn-card';
-  panel.innerHTML = `
-    <div class="micro-header">
-      <span class="project-tag">ANIME SKETCH LAB</span>
-      <h3 class="project-title">Interactive Mood &amp; Vibe Controls</h3>
-    </div>
-
-    <div class="micro-grid">
-      <!-- 1. Toggle -->
-      <div class="micro-box">
-        <span class="micro-label">Toggle Sketch Glow</span>
-        <label class="anime-toggle" data-tooltip="Aktifkan/matikan aura sketsa">
-          <input type="checkbox" id="anime-glow-toggle" checked>
-          <span class="toggle-track"><span class="toggle-thumb"></span></span>
-          <span class="toggle-state-text">ON</span>
-        </label>
-      </div>
-
-      <!-- 2. Checkbox -->
-      <div class="micro-box">
-        <span class="micro-label">Checkbox Quest</span>
-        <label class="anime-checkbox" data-tooltip="Tandai quest harian selesai">
-          <input type="checkbox" id="anime-quest-check">
-          <span class="checkbox-box"><span class="checkbox-spark">✦</span></span>
-          <span class="checkbox-text">Daily Sketch Done</span>
-        </label>
-      </div>
-
-      <!-- 3. Rating -->
-      <div class="micro-box">
-        <span class="micro-label">Star Rating</span>
-        <div class="anime-rating" id="anime-star-rating" role="radiogroup" aria-label="Rating Anime">
-          ${[1, 2, 3, 4, 5]
-            .map(
-              (n) =>
-                `<button type="button" class="star-btn ${n <= 4 ? 'active' : ''}" data-value="${n}" data-tooltip="Beri ${n} bintang">★</button>`
-            )
-            .join('')}
-        </div>
-      </div>
-
-      <!-- 4. Slider -->
-      <div class="micro-box">
-        <div class="micro-label-row">
-          <span class="micro-label">Hype Slider</span>
-          <span class="micro-value" id="anime-slider-val">75%</span>
-        </div>
-        <input type="range" id="anime-hype-slider" class="anime-slider" min="0" max="100" value="75" data-tooltip="Geser tingkat hype anime">
-      </div>
-
-      <!-- 5. Progress -->
-      <div class="micro-box micro-box-wide">
-        <div class="micro-label-row">
-          <span class="micro-label">Episode / Chapter Progress</span>
-          <span class="micro-value" id="anime-progress-val">75%</span>
-        </div>
-        <div class="anime-progress-track">
-          <div class="anime-progress-fill" id="anime-progress-fill" style="width: 75%;"></div>
-        </div>
-      </div>
-
-      <!-- 6. Button + Toast trigger -->
-      <div class="micro-box micro-box-wide micro-actions">
-        <button type="button" id="anime-toast-btn" class="btn-link anime-btn" data-tooltip="Munculkan notifikasi Toast anime">
-          Trigger Anime Toast
-        </button>
-      </div>
-    </div>
-  `;
-
-  projectsGrid.parentNode.insertBefore(panel, projectsGrid.nextSibling);
-
-  // Event Toggle
-  const glowToggle = document.getElementById('anime-glow-toggle');
-  const toggleStateText = panel.querySelector('.toggle-state-text');
-  if (glowToggle) {
-    glowToggle.addEventListener('change', (e) => {
-      const isOn = e.target.checked;
-      document.body.classList.toggle('anime-glow-off', !isOn);
-      if (toggleStateText) toggleStateText.textContent = isOn ? 'ON' : 'OFF';
-      showToast(isOn ? 'Sketch Glow diaktifkan!' : 'Sketch Glow dimatikan', 'info');
-    });
-  }
-
-  // Event Checkbox
-  const questCheck = document.getElementById('anime-quest-check');
-  if (questCheck) {
-    questCheck.addEventListener('change', (e) => {
-      if (e.target.checked) {
-        showToast('Daily Sketch Quest selesai! +100 EXP', 'success');
-      } else {
-        showToast('Quest dikembalikan ke daftar', 'info');
-      }
-    });
-  }
-
-  // Event Rating
-  const ratingContainer = document.getElementById('anime-star-rating');
-  if (ratingContainer) {
-    ratingContainer.addEventListener('click', (e) => {
-      const starBtn = e.target.closest('.star-btn');
-      if (!starBtn) return;
-      const val = Number(starBtn.getAttribute('data-value'));
-      const allStars = ratingContainer.querySelectorAll('.star-btn');
-      allStars.forEach((btn) => {
-        const btnVal = Number(btn.getAttribute('data-value'));
-        btn.classList.toggle('active', btnVal <= val);
-        btn.classList.remove('pop');
-        void btn.offsetWidth;
-        if (btnVal <= val) btn.classList.add('pop');
-      });
-      showToast(`Kamu memberi rating ${val} / 5 bintang!`, 'success');
-    });
-  }
-
-  // Event Slider -> sinkron dengan Progress
-  const slider = document.getElementById('anime-hype-slider');
-  const sliderValEl = document.getElementById('anime-slider-val');
-  const progressValEl = document.getElementById('anime-progress-val');
-  const progressFillEl = document.getElementById('anime-progress-fill');
-
-  if (slider) {
-    slider.addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      if (sliderValEl) sliderValEl.textContent = `${val}%`;
-      if (progressValEl) progressValEl.textContent = `${val}%`;
-      if (progressFillEl) progressFillEl.style.width = `${val}%`;
-    });
-  }
-
-  // Event Button Toast
-  const toastBtn = document.getElementById('anime-toast-btn');
-  if (toastBtn) {
-    toastBtn.addEventListener('click', () => {
-      showToast('Kawaii & Hand Drawn! Micro-interaction aktif.', 'success');
-    });
-  }
 }
 
 function positionTooltip(target, tooltipEl) {
@@ -696,462 +532,6 @@ function positionTooltip(target, tooltipEl) {
 
   tooltipEl.style.left = `${left}px`;
   tooltipEl.style.top = `${top}px`;
-}
-
-function injectAnimeHandDrawnStyles() {
-  if (document.getElementById('anime-handdrawn-theme-style')) return;
-
-  const style = document.createElement('style');
-  style.id = 'anime-handdrawn-theme-style';
-  style.textContent = `
-    :root {
-      --bg-color: #f7efe2;
-      --card-bg: #fffaf0;
-      --border-color: #1c192b;
-      --text-main: #1b1829;
-      --text-muted: #524b68;
-      --accent-cyan: #ff5ca8;
-      --anime-sky: #4cc9f0;
-      --anime-sun: #ffd166;
-    }
-
-    body {
-      background-color: var(--bg-color) !important;
-      color: var(--text-main) !important;
-      background-image:
-        radial-gradient(rgba(28, 25, 43, 0.14) 1px, transparent 1px),
-        radial-gradient(circle at 12% 18%, rgba(255, 92, 168, 0.14), transparent 34%),
-        radial-gradient(circle at 88% 14%, rgba(76, 201, 240, 0.16), transparent 36%) !important;
-      background-size: 22px 22px, 100% 100%, 100% 100% !important;
-    }
-
-    body.anime-glow-off .hero,
-    body.anime-glow-off .project-card,
-    body.anime-glow-off .anime-handdrawn-card {
-      box-shadow: 4px 4px 0px var(--border-color) !important;
-      animation: none !important;
-    }
-
-    @keyframes animeSketchBoil {
-      0%, 100% { border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px; }
-      50% { border-radius: 230px 22px 245px 14px / 14px 240px 20px 230px; }
-    }
-
-    .hero,
-    .project-card,
-    .anime-handdrawn-card,
-    .modal-content,
-    #music-modal .modal-content {
-      background: var(--card-bg) !important;
-      color: var(--text-main) !important;
-      border: 2.5px solid var(--border-color) !important;
-      backdrop-filter: none !important;
-    }
-
-    .hero {
-      border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px !important;
-      box-shadow: 5px 5px 0px var(--anime-sky), 9px 9px 0px var(--border-color) !important;
-      animation: animeSketchBoil 3.6s infinite ease-in-out;
-    }
-
-    .hero h1 {
-      animation: none !important;
-      color: #1b1829 !important;
-      text-shadow: 2px 2px 0px var(--anime-sun), -1.5px -1.5px 0px var(--accent-cyan) !important;
-    }
-
-    .hero-subtitle {
-      color: #d81b60 !important;
-      text-shadow: 1px 1px 0px var(--anime-sun) !important;
-    }
-
-    .section-title {
-      color: #1b1829 !important;
-      border-left: 5px solid var(--accent-cyan) !important;
-    }
-
-    .project-card {
-      border-radius: 240px 14px 215px 18px / 18px 215px 14px 240px !important;
-      box-shadow: 4px 4px 0px var(--border-color) !important;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
-    }
-
-    .project-card:hover {
-      transform: translate(-2px, -4px) rotate(-0.7deg) !important;
-      box-shadow: 5px 5px 0px var(--accent-cyan), 8px 8px 0px var(--border-color) !important;
-    }
-
-    .project-tag {
-      background: var(--anime-sun) !important;
-      color: #1b1829 !important;
-      border: 2px solid var(--border-color) !important;
-      border-radius: 18px 6px 16px 8px / 8px 16px 6px 18px !important;
-      font-weight: 700;
-    }
-
-    /* 1. BUTTON MICRO-INTERACTION */
-    .anime-btn {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--anime-sun)) !important;
-      color: #1b1829 !important;
-      border: 2.5px solid var(--border-color) !important;
-      border-radius: 220px 16px 200px 14px / 14px 200px 16px 220px !important;
-      box-shadow: 3px 3px 0px var(--border-color) !important;
-      font-weight: 700;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease !important;
-    }
-
-    .anime-btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.45);
-      transform: skewX(-22deg);
-      transition: left 0.35s ease;
-      pointer-events: none;
-    }
-
-    .anime-btn:hover {
-      transform: translate(-1px, -2px) scale(1.02) !important;
-      box-shadow: 4px 4px 0px var(--anime-sky), 6px 6px 0px var(--border-color) !important;
-    }
-
-    .anime-btn:hover::after {
-      left: 140%;
-    }
-
-    .anime-btn:active {
-      transform: scale(0.94, 0.92) translate(2px, 2px) !important;
-      box-shadow: 1px 1px 0px var(--border-color) !important;
-    }
-
-    /* PANEL MICRO-INTERACTIONS */
-    #anime-micro-panel {
-      margin-top: 2rem;
-      padding: 1.25rem;
-      border-radius: 24px 10px 22px 12px / 12px 22px 10px 24px !important;
-      box-shadow: 5px 5px 0px var(--anime-sky), 8px 8px 0px var(--border-color) !important;
-    }
-
-    .micro-header {
-      margin-bottom: 1rem;
-    }
-
-    .micro-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
-    }
-
-    .micro-box {
-      background: #fff6e5;
-      border: 2px solid var(--border-color);
-      border-radius: 16px 8px 15px 9px;
-      padding: 0.75rem 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .micro-box-wide {
-      grid-column: 1 / -1;
-    }
-
-    .micro-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .micro-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .micro-value {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #d81b60;
-    }
-
-    /* 2. TOGGLE MICRO-INTERACTION */
-    .anime-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .anime-toggle input {
-      display: none;
-    }
-
-    .toggle-track {
-      width: 50px;
-      height: 26px;
-      background: #d8d2e5;
-      border: 2px solid var(--border-color);
-      border-radius: 999px;
-      position: relative;
-      transition: background 0.2s ease;
-    }
-
-    .toggle-thumb {
-      width: 18px;
-      height: 18px;
-      background: var(--anime-sun);
-      border: 2px solid var(--border-color);
-      border-radius: 50%;
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .anime-toggle input:checked + .toggle-track {
-      background: var(--anime-sky);
-    }
-
-    .anime-toggle input:checked + .toggle-track .toggle-thumb {
-      transform: translateX(24px) scale(1.08);
-      background: var(--accent-cyan);
-    }
-
-    .toggle-state-text {
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    /* 3. CHECKBOX MICRO-INTERACTION */
-    .anime-checkbox {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .anime-checkbox input {
-      display: none;
-    }
-
-    .checkbox-box {
-      width: 24px;
-      height: 24px;
-      background: #fffdf8;
-      border: 2.2px solid var(--border-color);
-      border-radius: 7px 3px 8px 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
-    }
-
-    .checkbox-spark {
-      opacity: 0;
-      transform: scale(0.3) rotate(-25deg);
-      font-size: 0.9rem;
-      color: #1b1829;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
-    }
-
-    .anime-checkbox input:checked + .checkbox-box {
-      background: var(--anime-sun);
-      transform: scale(1.1);
-    }
-
-    .anime-checkbox input:checked + .checkbox-box .checkbox-spark {
-      opacity: 1;
-      transform: scale(1.15) rotate(0deg);
-    }
-
-    .checkbox-text {
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    /* 4. RATING MICRO-INTERACTION */
-    .anime-rating {
-      display: inline-flex;
-      gap: 0.25rem;
-    }
-
-    .star-btn {
-      background: transparent;
-      border: none;
-      font-size: 1.35rem;
-      line-height: 1;
-      cursor: pointer;
-      color: #c8c0d8;
-      -webkit-text-stroke: 1.2px var(--border-color);
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease;
-      padding: 0.1rem;
-    }
-
-    .star-btn.active {
-      color: var(--anime-sun);
-    }
-
-    .star-btn:hover {
-      transform: scale(1.25) rotate(-8deg);
-    }
-
-    @keyframes starPop {
-      0% { transform: scale(0.8); }
-      50% { transform: scale(1.35) rotate(10deg); }
-      100% { transform: scale(1); }
-    }
-
-    .star-btn.pop {
-      animation: starPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    /* 5. SLIDER MICRO-INTERACTION */
-    .anime-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 10px;
-      background: #e6def3;
-      border: 2px solid var(--border-color);
-      border-radius: 999px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .anime-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      border: 2.5px solid var(--border-color);
-      box-shadow: 2px 2px 0px var(--border-color);
-      cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
-    }
-
-    .anime-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-      background: var(--anime-sun);
-    }
-
-    /* 6. PROGRESS MICRO-INTERACTION */
-    .anime-progress-track {
-      width: 100%;
-      height: 16px;
-      background: #ece5f6;
-      border: 2px solid var(--border-color);
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .anime-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--anime-sky), var(--accent-cyan));
-      border-right: 2px solid var(--border-color);
-      transition: width 0.22s ease;
-      position: relative;
-    }
-
-    /* 7. TOAST MICRO-INTERACTION */
-    #anime-toast-container {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      pointer-events: none;
-    }
-
-    .anime-toast {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 2.5px solid var(--border-color);
-      border-radius: 18px 8px 16px 10px;
-      box-shadow: 4px 4px 0px var(--anime-sky), 7px 7px 0px var(--border-color);
-      padding: 0.65rem 1rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateX(35px) scale(0.92);
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-    }
-
-    .anime-toast.show {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-    }
-
-    .anime-toast.hide {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.95);
-    }
-
-    .anime-toast.toast-success .toast-icon {
-      color: #e67e00;
-    }
-
-    .anime-toast.toast-error {
-      box-shadow: 4px 4px 0px #ff4d6d, 7px 7px 0px var(--border-color);
-    }
-
-    /* 8. TOOLTIP MICRO-INTERACTION */
-    #anime-floating-tooltip {
-      position: fixed;
-      z-index: 9998;
-      background: #1b1829;
-      color: #fffaf0;
-      border: 2px solid var(--anime-sun);
-      border-radius: 12px 5px 12px 5px;
-      box-shadow: 3px 3px 0px var(--accent-cyan);
-      padding: 0.35rem 0.65rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(4px) scale(0.95);
-      transition: opacity 0.15s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-      white-space: nowrap;
-    }
-
-    #anime-floating-tooltip.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .music-bar {
-      background: var(--card-bg) !important;
-      color: var(--text-main) !important;
-      border-top: 2.5px solid var(--border-color) !important;
-      backdrop-filter: none !important;
-    }
-
-    .playlist-item {
-      background: #fff6e5 !important;
-      color: var(--text-main) !important;
-      border: 2px solid var(--border-color) !important;
-    }
-
-    .playlist-meta {
-      color: var(--text-muted) !important;
-    }
-  `;
-  document.head.appendChild(style);
 }
 
 function escapeHtml(str) {
