@@ -40,6 +40,24 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+     // --- ORNAMEN MEREDUP SETELAH DIKLIK AGAR TIDAK MENGGANGGU ---
+document.addEventListener('click', (e) => {
+  const clockBox = e.target.closest('.jp-clock-widget');
+  if (clockBox) {
+    clockBox.classList.toggle('ornament-dismissed');
+  }
+
+  const cardBox = e.target.closest('.project-card');
+  if (cardBox) {
+    cardBox.classList.add('is-clicked');
+  }
+
+  const musicBox = e.target.closest('.music-bar');
+  if (musicBox) {
+    musicBox.classList.add('is-clicked');
+  }
+});
+     
      function decorateJapaneseTitles() {
   const jpLabels = ['最高!', 'ワクワク', 'ファイト', 'キラキラ', 'すごい', 'ゴーゴー'];
 
