@@ -45,7 +45,7 @@ body {
     radial-gradient(circle at 88% 14%, rgba(76, 201, 240, 0.16), transparent 36%),
     linear-gradient(180deg, rgba(255, 209, 102, 0.08), transparent 45%);
   background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
-  padding-bottom: 96px;
+  padding-bottom: 112px;
   overflow-x: hidden;
 }
 
@@ -77,13 +77,6 @@ body {
   }
 }
 
-body.anime-glow-off .hero,
-body.anime-glow-off .project-card,
-body.anime-glow-off .anime-handdrawn-card {
-  box-shadow: 4px 4px 0px var(--border-color);
-  animation: none;
-}
-
 /* --- CONTAINER & HERO --- */
 .container {
   width: 100%;
@@ -94,7 +87,6 @@ body.anime-glow-off .anime-handdrawn-card {
 
 .hero,
 .project-card,
-.anime-handdrawn-card,
 .modal-content,
 #music-modal .modal-content {
   background: var(--card-bg);
@@ -207,7 +199,7 @@ body.anime-glow-off .anime-handdrawn-card {
   border-radius: 10px 4px 12px 5px;
 }
 
-/* --- 1. BUTTON MICRO-INTERACTION --- */
+/* --- BUTTON MICRO-INTERACTION --- */
 .btn-link,
 .primary-btn,
 .modal-btn-link,
@@ -276,232 +268,7 @@ body.anime-glow-off .anime-handdrawn-card {
   box-shadow: 1px 1px 0px var(--border-color);
 }
 
-/* --- MICRO-INTERACTIONS PANEL (#anime-micro-panel) --- */
-#anime-micro-panel {
-  margin-top: 2.25rem;
-  padding: 1.35rem;
-  border-radius: 24px 10px 22px 12px / 12px 22px 10px 24px;
-  box-shadow: 5px 5px 0px var(--anime-sky), 8px 8px 0px var(--border-color);
-}
-
-.micro-header {
-  margin-bottom: 1rem;
-}
-
-.micro-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-  gap: 0.95rem;
-}
-
-.micro-box {
-  background: var(--card-sub);
-  border: 2px solid var(--border-color);
-  border-radius: 16px 8px 15px 9px;
-  padding: 0.8rem 0.95rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.micro-box-wide {
-  grid-column: 1 / -1;
-}
-
-.micro-label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.micro-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.micro-value {
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: #d81b60;
-}
-
-/* --- 2. TOGGLE MICRO-INTERACTION --- */
-.anime-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.anime-toggle input {
-  display: none;
-}
-
-.toggle-track {
-  width: 52px;
-  height: 28px;
-  background: #d8d2e5;
-  border: 2.2px solid var(--border-color);
-  border-radius: 999px;
-  position: relative;
-  transition: background 0.2s ease;
-}
-
-.toggle-thumb {
-  width: 18px;
-  height: 18px;
-  background: var(--anime-sun);
-  border: 2px solid var(--border-color);
-  border-radius: 50%;
-  position: absolute;
-  top: 2.5px;
-  left: 3px;
-  transition: transform 0.28s var(--spring-ease), background 0.2s ease;
-}
-
-.anime-toggle input:checked + .toggle-track {
-  background: var(--anime-sky);
-}
-
-.anime-toggle input:checked + .toggle-track .toggle-thumb {
-  transform: translateX(24px) scale(1.08);
-  background: var(--accent-cyan);
-}
-
-.toggle-state-text {
-  font-size: 0.82rem;
-  font-weight: 800;
-}
-
-/* --- 3. CHECKBOX MICRO-INTERACTION --- */
-.anime-checkbox {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.anime-checkbox input {
-  display: none;
-}
-
-.checkbox-box {
-  width: 24px;
-  height: 24px;
-  background: #fffdf8;
-  border: 2.2px solid var(--border-color);
-  border-radius: 7px 3px 8px 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s var(--spring-ease), background 0.2s ease;
-}
-
-.checkbox-spark {
-  opacity: 0;
-  transform: scale(0.3) rotate(-25deg);
-  font-size: 0.92rem;
-  color: var(--text-main);
-  transition: transform 0.25s var(--spring-ease), opacity 0.2s ease;
-}
-
-.anime-checkbox input:checked + .checkbox-box {
-  background: var(--anime-sun);
-  transform: scale(1.1);
-}
-
-.anime-checkbox input:checked + .checkbox-box .checkbox-spark {
-  opacity: 1;
-  transform: scale(1.15) rotate(0deg);
-}
-
-.checkbox-text {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* --- 4. RATING MICRO-INTERACTION --- */
-.anime-rating {
-  display: inline-flex;
-  gap: 0.25rem;
-}
-
-.star-btn {
-  background: transparent;
-  border: none;
-  font-size: 1.4rem;
-  line-height: 1;
-  cursor: pointer;
-  color: #c8c0d8;
-  -webkit-text-stroke: 1.2px var(--border-color);
-  transition: transform 0.18s var(--spring-ease), color 0.18s ease;
-  padding: 0.1rem;
-}
-
-.star-btn.active {
-  color: var(--anime-sun);
-}
-
-.star-btn:hover {
-  transform: scale(1.25) rotate(-8deg);
-}
-
-.star-btn.pop {
-  animation: starPop 0.32s var(--spring-ease);
-}
-
-/* --- 5. SLIDER MICRO-INTERACTION --- */
-.anime-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 10px;
-  background: #e6def3;
-  border: 2px solid var(--border-color);
-  border-radius: 999px;
-  outline: none;
-  cursor: pointer;
-}
-
-.anime-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  border: 2.5px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--border-color);
-  cursor: pointer;
-  transition: transform 0.16s var(--spring-ease), background 0.16s ease;
-}
-
-.anime-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-  background: var(--anime-sun);
-}
-
-/* --- 6. PROGRESS MICRO-INTERACTION --- */
-.anime-progress-track {
-  width: 100%;
-  height: 16px;
-  background: #ece5f6;
-  border: 2px solid var(--border-color);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.anime-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--anime-sky), var(--accent-cyan));
-  border-right: 2px solid var(--border-color);
-  transition: width 0.2s ease;
-}
-
-/* --- 7. TOAST MICRO-INTERACTION --- */
+/* --- TOAST & TOOLTIP MICRO-INTERACTIONS --- */
 #anime-toast-container {
   position: fixed;
   top: 18px;
@@ -548,7 +315,6 @@ body.anime-glow-off .anime-handdrawn-card {
   box-shadow: 4px 4px 0px var(--anime-coral), 7px 7px 0px var(--border-color);
 }
 
-/* --- 8. TOOLTIP MICRO-INTERACTION --- */
 #anime-floating-tooltip {
   position: fixed;
   z-index: 9998;
@@ -572,7 +338,7 @@ body.anime-glow-off .anime-handdrawn-card {
   transform: translateY(0) scale(1);
 }
 
-/* --- MODAL, PLAYLIST & MUSIC BAR --- */
+/* --- MODAL & PLAYLIST --- */
 .modal-overlay,
 #music-modal.modal-overlay {
   display: none;
@@ -655,28 +421,168 @@ body.anime-glow-off .anime-handdrawn-card {
   box-shadow: 3px 3px 0px var(--border-color);
 }
 
+/* --- MUSIC PLAYER BOX (.music-bar) YANG DIPERBAIKI --- */
 .music-bar {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  width: calc(100% - 24px);
+  max-width: 1080px;
   z-index: 900;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.15fr) minmax(200px, 1.5fr) auto;
+  align-items: center;
+  gap: 0.85rem 1.2rem;
   background: var(--card-bg);
   color: var(--text-main);
-  border-top: 2.5px solid var(--border-color);
-  box-shadow: 0 -4px 0px rgba(28, 25, 43, 0.14);
-  padding: 0.65rem 1.25rem;
+  border: 2.5px solid var(--border-color);
+  border-radius: 24px 12px 22px 14px / 14px 22px 12px 24px;
+  box-shadow: 4px 4px 0px var(--anime-sky), 7px 7px 0px var(--border-color);
+  padding: 0.7rem 1.15rem;
+  backdrop-filter: none;
 }
 
-#track-artist,
-.player-controls-sub,
-.sub-btn {
+.track-info,
+#track-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+#track-title {
+  font-size: 0.98rem;
+  font-weight: 800;
   color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#track-artist {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-controls,
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.player-buttons,
+.player-controls-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: var(--text-main);
+}
+
+.player-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--card-sub);
+  color: var(--text-main);
+  box-shadow: 2px 2px 0px var(--border-color);
+  cursor: pointer;
+  transition: transform 0.16s var(--spring-ease), background 0.16s ease;
+}
+
+.player-btn:hover {
+  background: var(--anime-sun);
+  transform: translateY(-2px) scale(1.06);
+}
+
+#player-toggle-btn.player-btn {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--anime-sun));
+}
+
+.progress-container,
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+#current-time,
+#duration {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 34px;
+  text-align: center;
 }
 
 #progress-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 9px;
+  background: #ece5f6;
+  border: 2px solid var(--border-color);
+  border-radius: 999px;
   accent-color: var(--accent-cyan);
   cursor: pointer;
+  outline: none;
+}
+
+#progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  border: 2px solid var(--border-color);
+  box-shadow: 1.5px 1.5px 0px var(--border-color);
+  cursor: pointer;
+  transition: transform 0.15s var(--spring-ease), background 0.15s ease;
+}
+
+#progress-bar::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--anime-sun);
+}
+
+.music-actions,
+.sub-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-main);
+}
+
+.action-pill-btn {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.84rem;
+  background: var(--anime-sun);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 20px 8px 18px 10px;
+  box-shadow: 2px 2px 0px var(--border-color);
+  font-weight: 700;
+}
+
+.action-pill-btn:hover {
+  background: var(--accent-cyan);
+  color: var(--text-main);
 }
 
 .buffering-spinner {
@@ -720,6 +626,10 @@ footer {
 
 /* --- RESPONSIVE MOBILE --- */
 @media screen and (max-width: 768px) {
+  body {
+    padding-bottom: 148px;
+  }
+
   .container {
     padding: 1.25rem 0.9rem 2rem;
   }
@@ -740,6 +650,33 @@ footer {
   }
 
   .music-bar {
-    padding: 0.55rem 0.85rem;
+    bottom: 8px;
+    width: calc(100% - 16px);
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "info actions"
+      "controls controls";
+    gap: 0.55rem 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 20px 10px 18px 12px;
+  }
+
+  .track-info,
+  #track-info {
+    grid-area: info;
+  }
+
+  .music-actions {
+    grid-area: actions;
+  }
+
+  .player-controls,
+  .player-center {
+    grid-area: controls;
+  }
+
+  .action-pill-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
   }
 }
