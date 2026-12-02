@@ -752,3 +752,256 @@ footer {
     font-size: 0.85rem;
   }
 }
+
+/* =========================================================
+   TEMA TUNGGAL: ANIME HAND DRAWN (Sketchbook + Cel Anime)
+   ========================================================= */
+
+:root {
+  --bg-color: #f7efe2;
+  --card-bg: #fffaf0;
+  --border-color: #1c192b;
+  --text-main: #1b1829;
+  --text-muted: #524b68;
+  --accent-cyan: #ff5ca8;
+  --anime-sky: #4cc9f0;
+  --anime-sun: #ffd166;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  background-image:
+    radial-gradient(rgba(28, 25, 43, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 12% 18%, rgba(255, 92, 168, 0.12), transparent 34%),
+    radial-gradient(circle at 88% 14%, rgba(76, 201, 240, 0.14), transparent 36%),
+    linear-gradient(180deg, rgba(255, 209, 102, 0.08), transparent 45%);
+  background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Efek line-boil halus ala animasi gambar tangan */
+@keyframes animeSketchBoil {
+  0%, 100% {
+    border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+  }
+  50% {
+    border-radius: 230px 22px 245px 14px / 14px 240px 20px 230px;
+  }
+}
+
+/* Hero Section */
+.hero {
+  background: var(--card-bg);
+  border: 2.5px solid var(--border-color);
+  border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+  box-shadow: 5px 5px 0px var(--anime-sky), 9px 9px 0px var(--border-color);
+  backdrop-filter: none;
+  animation: animeSketchBoil 3.6s infinite ease-in-out;
+}
+
+.hero h1 {
+  animation: none;
+  color: #1b1829;
+  text-shadow:
+    2px 2px 0px var(--anime-sun),
+    -1.5px -1.5px 0px var(--accent-cyan);
+}
+
+.hero-subtitle {
+  color: #d81b60;
+  text-shadow: 1px 1px 0px var(--anime-sun);
+}
+
+.hero p {
+  color: var(--text-muted);
+}
+
+/* Judul Section ala panel komik/anime */
+.section-title {
+  color: #1b1829;
+  border-left: 5px solid var(--accent-cyan);
+  background: linear-gradient(90deg, rgba(255, 92, 168, 0.14), transparent 75%);
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Kartu Project */
+.project-card {
+  background: var(--card-bg);
+  border: 2.5px solid var(--border-color);
+  border-radius: 240px 14px 215px 18px / 18px 215px 14px 240px;
+  box-shadow: 4px 4px 0px var(--border-color);
+  backdrop-filter: none;
+}
+
+.project-card:hover {
+  transform: translate(-2px, -4px) rotate(-0.7deg);
+  border-color: var(--border-color);
+  box-shadow: 5px 5px 0px var(--accent-cyan), 8px 8px 0px var(--border-color);
+}
+
+.project-tag {
+  background: var(--anime-sun);
+  color: #1b1829;
+  border: 2px solid var(--border-color);
+  border-radius: 18px 6px 16px 8px / 8px 16px 6px 18px;
+  font-weight: 700;
+}
+
+.project-title {
+  color: #1b1829;
+  font-weight: 800;
+}
+
+.project-desc {
+  color: var(--text-muted);
+}
+
+.tech-item {
+  background: #efe6d5;
+  color: #1b1829;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px 4px 12px 5px;
+  font-weight: 600;
+}
+
+/* Tombol Utama */
+.btn-link,
+.primary-btn,
+.tab-btn.active,
+.player-btn {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--anime-sun));
+  color: #1b1829;
+  border: 2.5px solid var(--border-color);
+  border-radius: 220px 16px 200px 14px / 14px 200px 16px 220px;
+  box-shadow: 3px 3px 0px var(--border-color);
+  font-weight: 700;
+}
+
+.btn-link:hover,
+.primary-btn:hover,
+.player-btn:hover {
+  opacity: 1;
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 4px 0px var(--anime-sky), 6px 6px 0px var(--border-color);
+}
+
+/* Footer & Social Links */
+footer {
+  color: var(--text-muted);
+}
+
+.social-icon {
+  background: var(--card-bg);
+  color: var(--border-color);
+  border: 2px solid var(--border-color);
+  border-radius: 48% 52% 46% 54% / 53% 47% 53% 47%;
+  box-shadow: 2px 2px 0px var(--border-color);
+}
+
+.social-icon:hover {
+  color: #1b1829;
+  background: var(--anime-sun);
+  border-color: var(--border-color);
+  transform: translateY(-3px) rotate(4deg);
+  box-shadow: 3px 3px 0px var(--accent-cyan), 5px 5px 0px var(--border-color);
+}
+
+/* Modal & Pop-up Musik */
+.modal-overlay,
+#music-modal.modal-overlay {
+  background: rgba(27, 24, 41, 0.72);
+}
+
+.modal-content,
+#music-modal .modal-content {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 2.5px solid var(--border-color);
+  border-radius: 24px 10px 22px 12px / 12px 22px 10px 24px;
+  box-shadow: 6px 6px 0px var(--anime-sky), 10px 10px 0px var(--border-color);
+  backdrop-filter: none;
+}
+
+.modal-close {
+  color: var(--border-color);
+}
+
+.modal-close:hover {
+  color: var(--accent-cyan);
+}
+
+.project-desc-full,
+.modal-section-title,
+.tab-btn {
+  color: var(--text-main);
+}
+
+.modal-btn-link,
+.playlist-item {
+  background: #fff6e5;
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 14px 6px 14px 6px;
+  box-shadow: 2px 2px 0px var(--border-color);
+}
+
+.modal-btn-link:hover,
+.playlist-item:hover {
+  background: var(--anime-sun);
+  border-color: var(--border-color);
+  color: #1b1829;
+  transform: translateX(3px);
+  box-shadow: 3px 3px 0px var(--accent-cyan), 5px 5px 0px var(--border-color);
+}
+
+.custom-input {
+  background: #fffdf8;
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 12px 5px 12px 5px;
+}
+
+.custom-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 3px 3px 0px var(--border-color);
+}
+
+/* Music Player Bar */
+.music-bar {
+  background: #fffaf0;
+  color: var(--text-main);
+  border-top: 2.5px solid var(--border-color);
+  box-shadow: 0 -4px 0px rgba(28, 25, 43, 0.14);
+  backdrop-filter: none;
+}
+
+#track-artist,
+.player-controls-sub,
+.sub-btn {
+  color: var(--text-main);
+}
+
+#progress-bar {
+  accent-color: var(--accent-cyan);
+}
+
+.action-pill-btn {
+  background: var(--anime-sun);
+  color: #1b1829;
+  border: 2px solid var(--border-color);
+  border-radius: 20px 8px 18px 10px;
+  box-shadow: 2px 2px 0px var(--border-color);
+  font-weight: 700;
+}
+
+.action-pill-btn:hover {
+  background: var(--accent-cyan);
+  color: #1b1829;
+}
+
+.buffering-spinner {
+  border: 2px solid rgba(28, 25, 43, 0.25);
+  border-top-color: var(--accent-cyan);
+}
